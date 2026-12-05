@@ -11,8 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('partners', function (Blueprint $table) {
+          Schema::create('partners', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('logo')->nullable();
+            $table->string('website_url')->nullable();
+            $table->enum('type', ['youth', 'corporate'])->default('corporate');
+            $table->integer('order')->default(0);
             $table->timestamps();
         });
     }

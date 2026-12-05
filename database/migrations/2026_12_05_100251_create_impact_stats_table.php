@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('impact_stats', function (Blueprint $table) {
             $table->id();
+            $table->string('label');       // "Students Served"
+            $table->string('value');       // "15000"
+            $table->string('suffix')->nullable(); // "+"
+            $table->string('icon')->nullable();
+            $table->integer('order')->default(0);
             $table->timestamps();
         });
     }
