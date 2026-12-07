@@ -1,3 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html { -webkit-tap-highlight-color: transparent; }
+    body { @apply antialiased; }
+    h1, h2, h3, h4 { @apply tracking-tight; }
+}
+
+@layer utilities {
+    .text-balance { text-wrap: balance; }
+    [x-cloak] { display: none !important; }
+}
